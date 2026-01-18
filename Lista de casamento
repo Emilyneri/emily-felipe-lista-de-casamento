@@ -1,0 +1,107 @@
+index.html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Presentes - Nosso Casamento</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .pix {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .lista {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    .item {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    button {
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎁 Lista de Presentes</h1>
+<p style="text-align:center">
+  Com muito carinho, escolha um presente ou contribua via PIX 💖
+</p>
+
+<div class="pix">
+  <h3>💸 Presente via PIX</h3>
+  <p><strong>Chave PIX:</strong> SEU-PIX-AQUI</p>
+  <p>Após realizar o PIX, selecione um presente abaixo 💕</p>
+</div>
+
+<div class="lista" id="lista"></div>
+
+<script>
+  const presentes = [
+    "Jogo de Panelas Preto",
+    "Airfryer Aço Inox",
+    "Batedeira Aço Inox",
+    "Cafeteira Aço Inox",
+    "Liquidificador Inox",
+    "Utensílios de Cozinha (Bambu e Branco)",
+    "Jogo de Facas",
+    "Jogo de Pratos",
+    "Jogo de Taças",
+    "Potes Organizadores"
+  ];
+
+  const lista = document.getElementById("lista");
+
+  function carregar() {
+    lista.innerHTML = "";
+    presentes.forEach(presente => {
+      const escolhido = localStorage.getItem(presente);
+      if (!escolhido) {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <p>${presente}</p>
+          <button onclick="escolher('${presente}')">Escolher Presente</button>
+        `;
+        lista.appendChild(div);
+      }
+    });
+  }
+
+  function escolher(presente) {
+    if (confirm("Você confirma a escolha deste presente?")) {
+      localStorage.setItem(presente, "escolhido");
+      carregar();
+      alert("Obrigado pelo carinho! 💖");
+    }
+  }
+
+  carregar();
+</script>
+
+</body>
+</html>
